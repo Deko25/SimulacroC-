@@ -1,0 +1,117 @@
+@model IEnumerable<SimulacroPrueba.Models.GestionVuelos>
+
+@{
+    ViewData["Title"] = "Gestión de Vuelos";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">
+                        <i class="bi bi-airplane-fill me-2"></i>Gestión de Vuelos
+                    </h3>
+                    <a asp-action="Create" class="btn btn-light btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Nuevo Vuelo
+                    </a>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                            <p class="text-muted mt-3">No hay vuelos registrados</p>
+                            <a asp-action="Create" class="btn btn-primary">
+                                <i class="bi bi-plus-circle me-1"></i>Agregar Primer Vuelo
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th><i class="bi bi-hash"></i> Código</th>
+                                        <th><i class="bi bi-geo-alt"></i> Origen</th>
+                                        <th><i class="bi bi-geo-alt-fill"></i> Destino</th>
+                                        <th><i class="bi bi-calendar-event"></i> Salida</th>
+                                        <th><i class="bi bi-calendar-check"></i> Llegada</th>
+                                        <th><i class="bi bi-people"></i> Sillas Disponibles</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var vuelo in Model)
+                                    {
+                                        <tr>
+                                            <td><strong>@vuelo.Codigo</strong></td>
+                                            <td>
+                                                <i class="bi bi-geo-alt text-primary me-1"></i>
+                                                @vuelo.Origen
+                                            </td>
+                                            <td>
+                                                <i class="bi bi-geo-alt-fill text-success me-1"></i>
+                                                @vuelo.Destino
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">@vuelo.Salida.ToString("dd/MM/yyyy")</small><br>
+                                                <strong>@vuelo.Salida.ToString("HH:mm")</strong>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">@vuelo.Llegada.ToString("dd/MM/yyyy")</small><br>
+                                                <strong>@vuelo.Llegada.ToString("HH:mm")</strong>
+                                            </td>
+                                            <td>
+                                                @if (vuelo.SillasDisponible > 10)
+                                                {
+                                                    <span class="badge bg-success">@vuelo.SillasDisponible disponibles</span>
+                                                }
+                                                else if (vuelo.SillasDisponible > 0)
+                                                {
+                                                    <span class="badge bg-warning">@vuelo.SillasDisponible disponibles</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Agotado</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a asp-action="Edit" asp-route-id="@vuelo.Id" 
+                                                       class="btn btn-outline-primary" title="Editar">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@vuelo.Id" 
+                                                       class="btn btn-outline-danger" title="Eliminar">
+                                                        <i class="bi bi-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

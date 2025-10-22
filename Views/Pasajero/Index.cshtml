@@ -1,0 +1,84 @@
+@model IEnumerable<SimulacroPrueba.Models.Pasajeros>
+@{
+    ViewData["Title"] = "Listado de Pasajeros";
+}
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="display-5">
+            <i class="bi bi-people-fill text-primary"></i> Listado de Pasajeros
+        </h1>
+        <p class="text-muted">Administración completa de pasajeros registrados</p>
+    </div>
+    <div class="col-md-4 text-end align-self-center">
+        <a asp-action="Create" class="btn btn-success btn-custom">
+            <i class="bi bi-plus-circle"></i> Agregar Nuevo Pasajero
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th><i class="bi bi-person"></i> Nombre Completo</th>
+                            <th><i class="bi bi-card-text"></i> Documento</th>
+                            <th><i class="bi bi-telephone"></i> Teléfono</th>
+                            <th><i class="bi bi-envelope"></i> Correo</th>
+                            <th class="text-center"><i class="bi bi-gear"></i> Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><span class="badge bg-light text-dark">@item.Id</span></td>
+                                <td class="fw-semibold">@item.NombreCompleto</td>
+                                <td><span class="badge bg-secondary">@item.Documento</span></td>
+                                <td>@(item.Telefono ?? "N/A")</td>
+                                <td>@(item.Correo ?? "N/A")</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-warning" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-danger" title="Eliminar">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3">
+                <span class="badge bg-info"><i class="bi bi-people"></i> Total: @Model.Count() pasajeros</span>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                <h4 class="mt-3 text-muted">No hay pasajeros registrados</h4>
+                <p class="text-muted">Comienza agregando un nuevo pasajero al sistema</p>
+                <a asp-action="Create" class="btn btn-primary btn-custom">
+                    <i class="bi bi-plus-circle"></i> Agregar Primer Pasajero
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver al Inicio
+    </a>
+</div>

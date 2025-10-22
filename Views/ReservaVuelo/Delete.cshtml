@@ -1,0 +1,74 @@
+@model SimulacroPrueba.Models.ReservasVuelos
+@{
+    ViewData["Title"] = "Cancelar Reserva";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Confirmar Cancelación de Reserva
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <strong>¿Está seguro que desea cancelar esta reserva?</strong>
+                    <p class="mb-0 mt-2">Esta acción liberará el asiento y no se puede deshacer.</p>
+                </div>
+
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-ticket"></i> Información de la Reserva:</h5>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <strong><i class="bi bi-person"></i> Pasajero:</strong>
+                                <p class="mb-0">@Model.DatosPasajero?.NombreCompleto</p>
+                                <small class="text-muted">Doc: @Model.DatosPasajero?.Documento</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <strong><i class="bi bi-airplane"></i> Vuelo:</strong>
+                                <p class="mb-0"><span class="badge bg-info">@Model.DatosVuelo?.Codigo</span></p>
+                                <small class="text-muted">
+                                    @Model.DatosVuelo?.Origen <i class="bi bi-arrow-right"></i> @Model.DatosVuelo?.Destino
+                                </small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <strong><i class="bi bi-calendar"></i> Salida:</strong>
+                                <p class="mb-0">@Model.DatosVuelo?.Salida.ToString("dd/MM/yyyy")</p>
+                                <small class="text-muted">@Model.DatosVuelo?.Salida.ToString("HH:mm")</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <strong><i class="bi bi-seat"></i> Asiento:</strong>
+                                <p class="mb-0"><span class="badge bg-secondary fs-6">@Model.NumeroAsiento</span></p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <strong><i class="bi bi-check-circle"></i> Estado:</strong>
+                                <p class="mb-0"><span class="badge bg-success">@Model.EstadoReserva</span></p>
+                            </div>
+                            <div class="col-md-12 mb-2">
+                                <strong><i class="bi bi-calendar-check"></i> Fecha de Reserva:</strong>
+                                <p class="mb-0">@Model.FechaReserva.ToString("dd/MM/yyyy HH:mm")</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-secondary btn-custom">
+                            <i class="bi bi-x-circle"></i> No, Mantener Reserva
+                        </a>
+                        <button type="submit" class="btn btn-danger btn-custom">
+                            <i class="bi bi-trash"></i> Sí, Cancelar Reserva
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

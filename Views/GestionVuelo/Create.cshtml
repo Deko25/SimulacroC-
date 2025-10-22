@@ -1,0 +1,88 @@
+@model SimulacroPrueba.Models.GestionVuelos
+
+@{
+    ViewData["Title"] = "Nuevo Vuelo";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-airplane-fill me-2"></i>Registrar Nuevo Vuelo
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Codigo" class="form-label fw-bold">
+                                    <i class="bi bi-hash text-primary"></i> Código del Vuelo
+                                </label>
+                                <input asp-for="Codigo" class="form-control" placeholder="Ej: AV101" />
+                                <span asp-validation-for="Codigo" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="SillasDisponible" class="form-label fw-bold">
+                                    <i class="bi bi-people text-primary"></i> Sillas Disponibles
+                                </label>
+                                <input asp-for="SillasDisponible" type="number" class="form-control" 
+                                       placeholder="Ej: 150" min="0" max="500" />
+                                <span asp-validation-for="SillasDisponible" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Origen" class="form-label fw-bold">
+                                    <i class="bi bi-geo-alt text-primary"></i> Origen
+                                </label>
+                                <input asp-for="Origen" class="form-control" placeholder="Ej: Bogotá" />
+                                <span asp-validation-for="Origen" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Destino" class="form-label fw-bold">
+                                    <i class="bi bi-geo-alt-fill text-primary"></i> Destino
+                                </label>
+                                <input asp-for="Destino" class="form-control" placeholder="Ej: Medellín" />
+                                <span asp-validation-for="Destino" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Salida" class="form-label fw-bold">
+                                    <i class="bi bi-calendar-event text-primary"></i> Fecha y Hora de Salida
+                                </label>
+                                <input asp-for="Salida" type="datetime-local" class="form-control" />
+                                <span asp-validation-for="Salida" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Llegada" class="form-label fw-bold">
+                                    <i class="bi bi-calendar-check text-primary"></i> Fecha y Hora de Llegada
+                                </label>
+                                <input asp-for="Llegada" type="datetime-local" class="form-control" />
+                                <span asp-validation-for="Llegada" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-1"></i>Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>Guardar Vuelo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

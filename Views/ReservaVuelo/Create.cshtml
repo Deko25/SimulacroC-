@@ -1,0 +1,88 @@
+@model SimulacroPrueba.Models.ReservasVuelos
+@{
+    ViewData["Title"] = "Nueva Reserva";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">
+                    <i class="bi bi-ticket-perforated"></i> Crear Nueva Reserva
+                </h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PasajeroId" class="form-label fw-semibold">
+                                <i class="bi bi-person"></i> Seleccionar Pasajero
+                            </label>
+                            <select asp-for="PasajeroId" class="form-select form-select-lg" 
+                                    asp-items="@ViewBag.ListaPasajeros">
+                                <option value="">-- Seleccione un pasajero --</option>
+                            </select>
+                            <span asp-validation-for="PasajeroId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="VueloId" class="form-label fw-semibold">
+                                <i class="bi bi-airplane"></i> Seleccionar Vuelo
+                            </label>
+                            <select asp-for="VueloId" class="form-select form-select-lg" 
+                                    asp-items="@ViewBag.ListaVuelos">
+                                <option value="">-- Seleccione un vuelo --</option>
+                            </select>
+                            <span asp-validation-for="VueloId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NumeroAsiento" class="form-label fw-semibold">
+                                <i class="bi bi-seat"></i> Número de Asiento
+                            </label>
+                            <input asp-for="NumeroAsiento" class="form-control form-control-lg" 
+                                   placeholder="Ej: A12, B5, C3" />
+                            <span asp-validation-for="NumeroAsiento" class="text-danger small"></span>
+                            <small class="form-text text-muted">Formato: Letra + Número (ej: A1, B12)</small>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="EstadoReserva" class="form-label fw-semibold">
+                                <i class="bi bi-check-circle"></i> Estado de la Reserva
+                            </label>
+                            <select asp-for="EstadoReserva" class="form-select form-select-lg">
+                                <option value="Confirmada">Confirmada</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Espera">En Espera</option>
+                            </select>
+                            <span asp-validation-for="EstadoReserva" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Nota:</strong> La fecha de reserva se registrará automáticamente al crear la reserva.
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a asp-action="Index" class="btn btn-secondary btn-custom">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success btn-custom">
+                            <i class="bi bi-save"></i> Crear Reserva
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

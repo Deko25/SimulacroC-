@@ -1,0 +1,95 @@
+@model SimulacroPrueba.Models.GestionVuelos
+
+@{
+    ViewData["Title"] = "Eliminar Vuelo";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Confirmar Eliminación
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                        <i class="bi bi-exclamation-circle-fill fs-3 me-3"></i>
+                        <div>
+                            <strong>¿Está seguro que desea eliminar este vuelo?</strong>
+                            <p class="mb-0">Esta acción no se puede deshacer.</p>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger mb-3">
+                                <i class="bi bi-airplane-fill me-2"></i>Información del Vuelo
+                            </h5>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong><i class="bi bi-hash text-muted"></i> Código:</strong><br>
+                                        <span class="fs-5">@Model.Codigo</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong><i class="bi bi-people text-muted"></i> Sillas Disponibles:</strong><br>
+                                        <span class="badge bg-info">@Model.SillasDisponible</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong><i class="bi bi-geo-alt text-muted"></i> Origen:</strong><br>
+                                        @Model.Origen
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong><i class="bi bi-geo-alt-fill text-muted"></i> Destino:</strong><br>
+                                        @Model.Destino
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong><i class="bi bi-calendar-event text-muted"></i> Salida:</strong><br>
+                                        @Model.Salida.ToString("dd/MM/yyyy HH:mm")
+                                    </p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="mb-2">
+                                        <strong><i class="bi bi-calendar-check text-muted"></i> Llegada:</strong><br>
+                                        @Model.Llegada.ToString("dd/MM/yyyy HH:mm")
+                                    </p>
+                                </div>
+                            </div>
+
+                            @if (Model.ReservasDelVuelo != null && Model.ReservasDelVuelo.Any())
+                            {
+                                <div class="alert alert-warning mt-3">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    <strong>Atención:</strong> Este vuelo tiene @Model.ReservasDelVuelo.Count() reserva(s) asociada(s).
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-arrow-left me-1"></i>No, Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="bi bi-trash me-1"></i>Sí, Eliminar Vuelo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

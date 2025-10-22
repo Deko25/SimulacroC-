@@ -1,0 +1,78 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-3 fw-bold mb-3">
+        <i class="bi bi-airplane-fill text-primary"></i> Bienvenido a AeroSystem
+    </h1>
+    <p class="lead text-muted">Sistema Integral de Gestión de Vuelos y Reservas</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-people-fill" style="font-size: 4rem; color: #667eea;"></i>
+                </div>
+                <h3 class="card-title">Gestión de Pasajeros</h3>
+                <p class="card-text flex-grow-1">
+                    Administra la información completa de todos los pasajeros registrados en el sistema.
+                </p>
+                <div class="mt-auto">
+                    <a asp-controller="Pasajero" asp-action="Index" class="btn btn-primary btn-custom w-100 mb-2">
+                        <i class="bi bi-list-ul"></i> Ver Pasajeros
+                    </a>
+                    <a asp-controller="Pasajero" asp-action="Create" class="btn btn-outline-primary btn-custom w-100">
+                        <i class="bi bi-plus-circle"></i> Nuevo Pasajero
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-airplane-engines-fill" style="font-size: 4rem; color: #764ba2;"></i>
+                </div>
+                <h3 class="card-title">Gestión de Vuelos</h3>
+                <p class="card-text flex-grow-1">
+                    Controla horarios, rutas, disponibilidad y toda la información de vuelos.
+                </p>
+                <div class="mt-auto">
+                    <a asp-controller="GestionVuelo" asp-action="Index" class="btn btn-primary btn-custom w-100 mb-2">
+                        <i class="bi bi-list-ul"></i> Ver Vuelos
+                    </a>
+                    <a asp-controller="GestionVuelo" asp-action="Create" class="btn btn-outline-primary btn-custom w-100">
+                        <i class="bi bi-plus-circle"></i> Nuevo Vuelo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                    <i class="bi bi-ticket-perforated-fill" style="font-size: 4rem; color: #f093fb;"></i>
+                </div>
+                <h3 class="card-title">Gestión de Reservas</h3>
+                <p class="card-text flex-grow-1">
+                    Crea y administra reservas de vuelos con asignación de asientos.
+                </p>
+                <div class="mt-auto">
+                    <a asp-controller="ReservaVuelo" asp-action="Index" class="btn btn-primary btn-custom w-100 mb-2">
+                        <i class="bi bi-list-ul"></i> Ver Reservas
+                    </a>
+                    <a asp-controller="ReservaVuelo" asp-action="Create" class="btn btn-outline-primary btn-custom w-100">
+                        <i class="bi bi-plus-circle"></i> Nueva Reserva
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

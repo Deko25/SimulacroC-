@@ -1,0 +1,92 @@
+@model IEnumerable<SimulacroPrueba.Models.ReservasVuelos>
+@{
+    ViewData["Title"] = "Listado de Reservas";
+}
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="display-5">
+            <i class="bi bi-ticket-perforated-fill text-primary"></i> Listado de Reservas
+        </h1>
+        <p class="text-muted">Gestión completa de reservas de vuelos</p>
+    </div>
+    <div class="col-md-4 text-end align-self-center">
+        <a asp-action="Create" class="btn btn-success btn-custom">
+            <i class="bi bi-plus-circle"></i> Nueva Reserva
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th><i class="bi bi-person"></i> Pasajero</th>
+                            <th><i class="bi bi-airplane"></i> Vuelo</th>
+                            <th><i class="bi bi-geo-alt"></i> Ruta</th>
+                            <th><i class="bi bi-calendar"></i> Fecha Salida</th>
+                            <th><i class="bi bi-seat"></i> Asiento</th>
+                            <th><i class="bi bi-check-circle"></i> Estado</th>
+                            <th class="text-center"><i class="bi bi-gear"></i> Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><span class="badge bg-light text-dark">@item.Id</span></td>
+                                <td class="fw-semibold">@item.DatosPasajero?.NombreCompleto</td>
+                                <td><span class="badge bg-info">@item.DatosVuelo?.Codigo</span></td>
+                                <td>
+                                    <small>
+                                        @item.DatosVuelo?.Origen <i class="bi bi-arrow-right"></i> @item.DatosVuelo?.Destino
+                                    </small>
+                                </td>
+                                <td>@item.DatosVuelo?.Salida.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td><span class="badge bg-secondary">@item.NumeroAsiento</span></td>
+                                <td><span class="badge bg-success">@item.EstadoReserva</span></td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-warning" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" 
+                                           class="btn btn-sm btn-danger" title="Cancelar">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-3">
+                <span class="badge bg-info"><i class="bi bi-ticket"></i> Total: @Model.Count() reservas</span>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                <h4 class="mt-3 text-muted">No hay reservas registradas</h4>
+                <p class="text-muted">Comienza creando una nueva reserva</p>
+                <a asp-action="Create" class="btn btn-primary btn-custom">
+                    <i class="bi bi-plus-circle"></i> Crear Primera Reserva
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver al Inicio
+    </a>
+</div>
